@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sun Powder — A letter from Dr. Sol</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&amp;display=swap">
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#111214;background:#FFFFFF;line-height:1.62;font-size:19px}
+a{color:#111214}a:hover{color:#000}
+h1,h2,p,figure,blockquote{margin:0}
+h1{font-size:clamp(29px,4vw,42px);font-weight:800;line-height:1.15;letter-spacing:-0.02em}
+h2{font-size:clamp(24px,3vw,30px);font-weight:800;line-height:1.2;letter-spacing:-0.015em;padding-top:22px}
+.art{display:flex;flex-direction:column;gap:22px}
+.slot{border:1.5px dashed #9AA1B0;background:#F4F5F7;border-radius:10px;color:#3F4552;font-size:13.5px;font-weight:500;line-height:1.45;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding:18px;box-sizing:border-box}
+.slot b{font-size:11px;letter-spacing:0.1em;text-transform:uppercase;font-weight:800;color:#111214}
+.cap{font-size:13.5px;color:#5A6070;line-height:1.45;margin-top:-12px}
+.sm{font-size:13.5px;color:#5A6070;line-height:1.5}
+.big{font-size:clamp(25px,3.4vw,32px);font-weight:800;line-height:1.22;letter-spacing:-0.015em}
+.btn{display:flex;align-items:center;justify-content:center;text-align:center;min-height:56px;padding:8px 22px;border-radius:10px;color:#FFFFFF;font-weight:800;font-size:17px;text-decoration:none;box-sizing:border-box}
+.btn:hover{color:#FFFFFF;filter:brightness(0.92)}
+.row{display:flex;gap:14px;align-items:flex-start}
+.row svg{flex:none;margin-top:5px}
+.card{border:1px solid #DADDE3;border-radius:14px;padding:20px;display:flex;flex-wrap:wrap;gap:18px;align-items:center}
+.n{flex:none;width:34px;height:34px;border-radius:50%;background:#111214;color:#FFFFFF;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center}
+</style>
+<style>
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#111214;background:#FFFFFF;line-height:1.62;font-size:19px}
+a{color:#111214}a:hover{color:#000}
+h1,h2,p,figure,blockquote{margin:0}
+h2{font-size:clamp(24px,3vw,30px);font-weight:800;line-height:1.2;letter-spacing:-0.015em;padding-top:22px}
+.art{display:flex;flex-direction:column;gap:22px}
+.slot{border:1.5px dashed #9AA1B0;background:#F4F5F7;border-radius:10px;color:#3F4552;font-size:13.5px;font-weight:500;line-height:1.45;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding:18px;box-sizing:border-box}
+.slot b{font-size:11px;letter-spacing:0.1em;text-transform:uppercase;font-weight:800;color:#111214}
+.cap{font-size:13.5px;color:#5A6070;line-height:1.45;margin-top:-12px}
+.sm{font-size:13.5px;color:#5A6070;line-height:1.5}
+.big{font-size:clamp(25px,3.4vw,32px);font-weight:800;line-height:1.22;letter-spacing:-0.015em}
+.btn{display:flex;align-items:center;justify-content:center;text-align:center;min-height:56px;padding:8px 22px;border-radius:10px;color:#FFFFFF;font-weight:800;font-size:17px;text-decoration:none;box-sizing:border-box}
+.btn:hover{color:#FFFFFF;filter:brightness(0.92)}
+.row{display:flex;gap:14px;align-items:flex-start}
+.n{flex:none;width:34px;height:34px;border-radius:50%;background:#111214;color:#FFFFFF;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center}
+.q{background:#F4F5F7;border-radius:14px;padding:22px;font-size:20px;line-height:1.45}
+.step{display:flex;gap:16px;align-items:flex-start;padding:20px;border-bottom:1px solid #E3E5EA}
+.dot{flex:none;width:16px;height:16px;border-radius:50%;margin-top:8px}
+</style>
+
+<style>
+/* Sticky bottom bar: slides up once the reader starts scrolling */
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+.sp-bar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#FFFFFF;border-top:2px solid #111214;box-shadow:0 -8px 24px rgba(17,18,20,0.12);transform:translateY(110%);visibility:hidden;transition:transform .3s ease,visibility 0s linear .3s}
+.sp-bar.is-on{transform:translateY(0);visibility:visible;transition:transform .3s ease,visibility 0s}
+.sp-bar__in{max-width:1140px;margin:0 auto;box-sizing:border-box;padding:10px 22px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:14px}
+.sp-bar__img{flex:none;width:64px;height:48px;object-fit:cover;border-radius:8px;border:2px solid #111214;box-sizing:border-box;display:block}
+.sp-bar__info{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:4px}
+.sp-bar__rate{display:flex;align-items:center;gap:6px;font-weight:800;font-size:15px;line-height:1}
+.sp-bar__stars{position:relative;width:90px;height:18px;flex:none}
+.sp-bar__stars div{position:absolute;left:0;top:0;width:84.6px;height:18px;overflow:hidden}
+.sp-bar__sold{display:flex;align-items:center;gap:6px;font-weight:700;font-size:13.5px;line-height:1.2;color:#111214;margin:0}
+.sp-bar__sold svg{flex:none}
+.sp-bar__btn{flex:none;display:flex;align-items:center;justify-content:center;text-align:center;min-height:50px;padding:6px 22px;border-radius:10px;background:#E8590C;color:#FFFFFF;font-weight:800;font-size:16px;line-height:1.15;text-decoration:none;box-sizing:border-box}
+.sp-bar__btn:hover{color:#FFFFFF;filter:brightness(0.92)}
+@media (max-width:560px){
+.sp-bar__in{padding-left:12px;padding-right:12px;gap:9px}
+.sp-bar__img{width:52px;height:40px}
+.sp-bar__rate{font-size:13.5px}
+.sp-bar__sold{font-size:12px;gap:4px}
+.sp-bar__sold svg{width:14px;height:14px}
+.sp-bar__btn{max-width:142px;padding:6px 10px;font-size:14px;min-height:48px}
+}
+@media (max-width:380px){
+.sp-bar__in{padding-left:10px;padding-right:10px;gap:7px}
+.sp-bar__img{width:44px;height:34px}
+.sp-bar__btn{max-width:130px;font-size:13.5px}
+.sp-bar__sold{font-size:11.5px}
+}
+@media (prefers-reduced-motion:reduce){.sp-bar,.sp-bar.is-on{transition:none}}
+</style>
+</head>
+<body>
+<div style="width: 100%">
+<div style="max-width: 1140px; margin: 0 auto; padding: 16px 22px 0; box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px">
+<p class="sm">Home &gt; Skin Health &gt; From The Clinic</p>
+<p class="sm" style="font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase">Advertorial</p>
+</div>
+
+<div style="max-width: 1140px; margin: 0 auto; padding: 14px 22px 64px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
+
+<article class="art" style="flex: 999 1 560px; min-width: 0">
+
+<h1><span style="color: #C8281C">10,000 Skin Cancer Surgeries In,</span> This Stanford-Trained Surgeon Developed a Once-Daily Supplement to Protect Skin From the Inside—and Dermatologists Across the Country Are Stocking It</h1>
+
+<p style="font-size: 21px; font-weight: 700; line-height: 1.45"><mark style="background: #FFE3DC; color: inherit; padding: 2px 4px; height: 37px">Want to support your skin and build daily UV resilience</mark> without adding another serum or cream?</p>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; border-top: 1px solid #E3E5EA; border-bottom: 1px solid #E3E5EA; padding: 12px 0">
+<img src="assets/dr-soleymani.jpg" alt="Dr. Teo Soleymani" style="flex: none; width: 56px; height: 56px; border-radius: 50%; object-fit: cover; display: block">
+<p style="font-size: 15px; line-height: 1.4; flex: 1 1 220px"><strong>By Dr. Teo Soleymani</strong><br><span class="sm">Mohs skin cancer surgeon · Co-founder of Sun Powder&nbsp;</span></p>
+</div>
+
+<p>Dear friend, </p>
+<p class="big">I hope you never end up in my office.</p>
+<p>Every single day I see and operate on patients dealing with severe sun damage, which is the most common dermatological crisis in America. My name is <strong>Dr. Teo Soleymani, or Dr. Sol as my patients call me.</strong> I am a Mohs skin cancer surgeon in Pasadena; I trained at Stanford, studied at NYU, and taught at UCLA. Below is me in my practice. </p>
+
+<div style="position: relative; padding-bottom: 8%">
+<img src="assets/conference.jpg" width="1350" height="1038" fetchpriority="high" alt="Dr. Teo Soleymani speaking at a podium at a medical conference, pathology slides on the screen behind him" style="width: 82%; height: auto; border-radius: 10px; display: block">
+<img src="assets/magazine.jpg" width="1300" height="1550" loading="lazy" alt="Magazine page: Teo Soleymani MD, FAAD, FACMS, in a white coat, with a Pasadena Top Doctors 2024 seal" style="position: absolute; right: 7px; bottom: 12px; width: 336px; max-width: 46%; height: auto; display: block; box-sizing: border-box; border: 6px solid #FFFFFF; border-radius: 4px; box-shadow: 0 10px 28px rgba(17, 18, 20, 0.32); transform: rotate(3deg)">
+<img src="assets/temple.jpg" width="540" height="720" loading="lazy" alt="Close-up of a patient's temple with an area of sun-damaged skin outlined in surgical marker" style="position: absolute; left: 3%; bottom: 1%; width: 19%; height: auto; display: block; box-sizing: border-box; border: 5px solid #FFFFFF; border-radius: 4px; box-shadow: 0 8px 22px rgba(17, 18, 20, 0.32); transform: rotate(-4deg)">
+<img src="assets/surgeon.jpg" width="996" height="800" loading="lazy" alt="A surgeon in a mask and magnifying loupes operating under a bright light" style="position: absolute; left: 2.5%; top: 3%; width: 25%; height: auto; display: block; box-sizing: border-box; border: 5px solid #FFFFFF; border-radius: 4px; box-shadow: 0 8px 22px rgba(17, 18, 20, 0.32); transform: rotate(3deg)">
+</div>
+
+
+<p>Over the last 15 years, almost every one of my patients has asked: <strong>What else can I do?</strong></p>
+<p>And for all those years I only had one answer: try to wear sunscreen, try to stay in the shade, and come in for skin checks. </p>
+<p>The reality was, there wasn’t much else I could offer, and I didn’t love telling them to live life indoors or in fear, because the sun is healing and wonderful.</p>
+<p><strong style="font-size: 24px; letter-spacing: -0.01em">That was, until 2025.</strong> That year, a breakthrough happened in MY world that would change what I could recommend.</p>
+<p>Research published in the <strong>New England Journal of Medicine</strong> in 2015 showed that a specific form of vitamin B3: called nicotinamide, could reduce the occurance of NMSC in high risk patients.</p>
+<p>Then a 2025 VA study of over 33,000 patients found that taking 1000mg twice a day was associated with a 14% lower risk overall, and <mark style="background: rgb(255, 227, 220); color: inherit; padding: 2px 4px; font-weight: 700">54% lower risk among those who started after their first BCC OR SCC.</mark></p>
+
+<figure style="border: 1px solid #DADDE3; border-radius: 14px; padding: 22px 22px 18px; display: flex; flex-direction: column; gap: 14px">
+<p style="align-self: flex-start; display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; border: 1.5px solid #111214; border-radius: 999px; padding: 7px 14px; font-size: 13px; line-height: 1.3"><span style="font-weight: 600; color: #5A6070">Published in</span><span style="font-family: Georgia, 'Times New Roman', serif; font-size: 15px; font-weight: 700; letter-spacing: 0.02em">JAMA Dermatology</span><span style="font-weight: 600; color: #5A6070">2025</span></p>
+
+<div role="img" aria-label="Bar chart. Among all patients who took nicotinamide, risk was 14 percent lower. Among those who started after their first skin cancer, risk was 54 percent lower." style="display: flex; flex-direction: column; gap: 18px; padding: 6px 0 2px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<p style="font-size: 15px; font-weight: 600; line-height: 1.3">All patients who took it</p>
+<div style="display: flex; align-items: center; gap: 12px"><div title="All patients who took nicotinamide: 14% lower risk" style="width: 23.3%; height: 30px; background: #257DE0; opacity: 0.4; border-radius: 0 4px 4px 0"></div><p style="font-size: 22px; font-weight: 800; line-height: 1; white-space: nowrap">14% <span style="font-size: 14px; font-weight: 600; color: #5A6070">lower</span></p></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<p style="font-size: 15px; font-weight: 800; line-height: 1.3">Started after their first BCC or SCC</p>
+<div style="display: flex; align-items: center; gap: 12px"><div title="Started after their first skin cancer: 54% lower risk" style="width: 66%; height: 32px; background: #257DE0; border-radius: 0 4px 4px 0"></div><p style="font-size: clamp(34px, 6vw, 52px); font-weight: 800; line-height: 1; letter-spacing: -0.02em; white-space: nowrap">54% <span style="font-size: 15px; font-weight: 600; color: #5A6070; letter-spacing: 0">lower</span></p></div>
+</div>
+</div>
+</figure>
+<p class="cap">[Source line: NEJM 2015 and the 2025 VA study, with links.]</p>
+
+<p>This was an incredible finding, because once you’ve had sun-induced lesions, your likelihood of developing another is <strong>8-10x higher</strong> than people without.</p>
+<p>Overnight, myself and my colleagues around the country started recommending this as the 4th option for our patients:</p>
+<div style="border: 2px solid #111214; border-radius: 14px; overflow: hidden; font-size: 20px; font-weight: 600">
+<p style="padding: 14px 20px; border-bottom: 1px solid #E3E5EA; display: flex; align-items: center; gap: 14px"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#111214" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><rect x="9.5" y="2.5" width="5" height="4" rx="1"></rect><path d="M8 6.5h8a1.5 1.5 0 0 1 1.5 1.5v11.5a2 2 0 0 1-2 2h-7a2 2 0 0 1-2-2V8A1.5 1.5 0 0 1 8 6.5z"></path><circle cx="12" cy="14" r="2.2"></circle><path d="M12 9.9v.6M12 17.5v.6M7.9 14h.6M15.5 14h.6"></path></svg>sunscreen</p>
+<p style="padding: 14px 20px; border-bottom: 1px solid #E3E5EA; display: flex; align-items: center; gap: 14px"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#111214" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M2.5 12a9.5 9.5 0 0 1 19 0z"></path><path d="M12 2.5v-.5M8.5 12c0-4 1.5-7.5 3.5-9.5 2 2 3.5 5.500 3.500 9.500"></path><path d="M12 12v7.500a2 2 0 0 0 4 0"></path></svg>shade</p>
+<p style="padding: 14px 20px; border-bottom: 1px solid #E3E5EA; display: flex; align-items: center; gap: 14px"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#111214" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><circle cx="10.5" cy="10.500" r="7"></circle><path d="M15.700 15.700L21.500 21.500"></path><circle cx="9" cy="9.500" r="1.100" fill="#111214" stroke="none"></circle><circle cx="12.600" cy="12" r="0.800" fill="#111214" stroke="none"></circle></svg>skin checks</p>
+<p style="padding: 16px 20px; background: #FFE3DC; font-weight: 800; display: flex; align-items: center; gap: 14px"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#111214" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><rect x="1.500" y="7.500" width="21" height="9" rx="4.500" transform="rotate(-45 12 12)"></rect><path d="M8.800 8.800l6.400 6.400"></path></svg><span>and now SUPPLEMENTATION, with nicotinamide. </span></p>
+</div>
+
+<p>And my patients listened. They went home, went to the stores, and bought it. <strong>But when they came back in, that’s when I started to see the problems.</strong></p>
+<p>They would show me their bottles: <strong>NMN. NAD+.</strong> Popular supplements. Ones that sounded similar to "nicotinamide” but were totally different.</p>
+
+<div style="border: 1px solid #DADDE3; border-radius: 14px; background: #FFFFFF; padding: 30px 18px 20px; display: flex; justify-content: center; align-items: flex-end; gap: clamp(28px, 10%, 80px)">
+<div style="flex: 0 1 180px; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 12px"><div style="position: relative; width: 100%"><img src="assets/nmn.jpg" width="508" height="900" loading="lazy" alt="A bottle of NMN (nicotinamide mononucleotide) capsules, marked with a red X" style="width: 100%; height: auto; display: block"><svg viewBox="0 0 40 40" role="img" aria-label="Wrong one" style="position: absolute; right: -6%; top: -3%; width: 87px; height: 87px; overflow: visible"><circle cx="20" cy="20" r="19" fill="#C8281C" stroke="#FFFFFF" stroke-width="3"></circle><path d="M13 13 L27 27 M27 13 L13 27" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"></path></svg></div><p class="sm" style="font-weight: 700; color: #111214; text-align: center">Not nicotinamide</p></div>
+<div style="flex: 0 1 162px; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 12px"><div style="position: relative; width: 100%"><img src="assets/nad.jpg" width="456" height="900" loading="lazy" alt="A bottle of NAD+ capsules, marked with a red X" style="width: 100%; height: auto; display: block"><svg viewBox="0 0 40 40" role="img" aria-label="Wrong one" style="position: absolute; right: -6%; top: -3%; width: 91px; height: 91px; overflow: visible"><circle cx="20" cy="20" r="19" fill="#C8281C" stroke="#FFFFFF" stroke-width="3"></circle><path d="M13 13 L27 27 M27 13 L13 27" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"></path></svg></div><p class="sm" style="font-weight: 700; color: #111214; text-align: center">Not nicotinamide</p></div>
+</div>
+
+<p>They weren’t the ingredients that were studied. They were at the wrong doses. They were ingredients marketed for general longevity, not the exact compound and clinical dose proven in dermatology research.</p>
+<p>And who can blame them? These are complex sounding compounds. </p>
+<p>I had tens of patients a week coming in making this mistake, and for them, it was critical they get the exact right form and dose.</p>
+<p style="border-left: 6px solid #C8281C; padding: 4px 0 4px 20px; font-size: 22px; font-weight: 700; line-height: 1.35">It was then that I said: I need to make sure the form and dose are right, and I need to source from a high-quality, legitimate, and trusted source.</p>
+<p>I called some of my friends who were trusted in supplementation and independent lab testing, and they pointed me to a gold-standard manufacturer in the Midwest.</p>
+
+<p>As I started sourcing the nicotinamide, I started noticing my patients asking other questions, too. They’d say:</p>
+<div style="border: 3px solid #111214; background: #FFFFFF; box-shadow: 6px 6px 0 #111214; padding: 0 20px 6px; margin: 22px 6px 8px 0; display: flex; flex-direction: column">
+<p style="align-self: flex-start; margin: -20px 0 2px -8px; background: #FFE600; color: #111214; border: 3px solid #111214; padding: 8px 16px 6px; font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', 'Arial Black', sans-serif; font-size: clamp(21px, 3.4vw, 30px); line-height: 1.08; letter-spacing: 0.01em; text-transform: uppercase; transform: rotate(-1.5deg); width: 577px; max-width: 100%; box-sizing: border-box">Questions my patients would ask me daily...</p>
+<div style="display: flex; gap: 16px; align-items: flex-start; padding: 16px 0"><span style="flex: none; width: 44px; height: 44px; background: #111214; color: #FFE600; font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', 'Arial Black', sans-serif; font-size: 28px; line-height: 1; display: flex; align-items: center; justify-content: center; transform: rotate(-4deg)">1</span><p style="font-style: italic; font-weight: 800; font-size: clamp(19px, 2.7vw, 23px); line-height: 1.3; letter-spacing: -0.01em">I’m not great about my sunscreen, but I love to be outdoors….is that ok? </p></div>
+<div style="display: flex; gap: 16px; align-items: flex-start; padding: 16px 0; border-top: 2px dashed #111214"><span style="flex: none; width: 44px; height: 44px; background: #111214; color: #FFE600; font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', 'Arial Black', sans-serif; font-size: 28px; line-height: 1; display: flex; align-items: center; justify-content: center; transform: rotate(3deg)">2</span><p style="font-style: italic; font-weight: 800; font-size: clamp(19px, 2.7vw, 23px); line-height: 1.3; letter-spacing: -0.01em">Should I do lasers to fade my dark spots?</p></div>
+<div style="display: flex; gap: 16px; align-items: flex-start; padding: 16px 0; border-top: 2px dashed #111214"><span style="flex: none; width: 44px; height: 44px; background: #111214; color: #FFE600; font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', 'Arial Black', sans-serif; font-size: 28px; line-height: 1; display: flex; align-items: center; justify-content: center; transform: rotate(-3deg)">3</span><p style="font-style: italic; font-weight: 800; font-size: clamp(19px, 2.7vw, 23px); line-height: 1.3; letter-spacing: -0.01em">Anything you can recommend for my crepey, sun damaged skin? I used to bake in the sun as a kid…</p></div>
+</div>
+<p>It was then that I really started thinking about something we learned in early med school. </p>
+<p><mark style="background: #FFE3DC; color: inherit; padding: 2px 4px; font-weight: 700">The skin turns over every 28-40 days,</mark> yet everything we do is just treating the surface of this LIVING organ. </p>
+
+<figure role="img" aria-label="A cross-section of skin. Creams and serums sit on the surface at the top. Below the surface, arrows rise up through the living layer from inside." style="margin: 6px 6px 8px 0; border: 3px solid #111214; box-shadow: 6px 6px 0 #111214; background: #FFFFFF; display: flex; flex-direction: column">
+<p style="background: #FFFFFF; color: #111214; border-bottom: 3px solid #111214; padding: 9px 14px 6px; text-align: center; font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', 'Arial Black', sans-serif; font-size: clamp(17px, 3.2vw, 26px); line-height: 1.08; letter-spacing: 0.01em; text-transform: uppercase">Skincare works on the surface</p>
+<svg viewBox="0 0 760 330" aria-hidden="true" style="width: 100%; height: auto; display: block">
+<defs><linearGradient id="spskin-derm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFAA9B"></stop><stop offset="1" stop-color="#D27A72"></stop></linearGradient></defs>
+<rect width="760" height="330" fill="#FFF6D9"></rect>
+<path d="M0 194 H760 V330 H0 Z" fill="url(#spskin-derm)"></path>
+<g fill="none" stroke="#F7CFC4" stroke-width="5" stroke-linecap="round" opacity="0.75"><path d="M20 236 C 90 220, 150 252, 230 232"></path><path d="M270 262 C 340 244, 410 278, 490 256"></path><path d="M520 228 C 590 214, 650 244, 740 224"></path><path d="M560 286 C 620 272, 680 300, 744 282"></path><path d="M30 284 C 100 268, 160 298, 236 280"></path></g>
+<path d="M0 306 C 120 290, 230 322, 380 304 S 640 290, 760 308" fill="none" stroke="#C8281C" stroke-width="5" stroke-linecap="round"></path>
+<path d="M0 320 C 130 306, 240 332, 390 318 S 650 304, 760 322" fill="none" stroke="#3B6FD4" stroke-width="5" stroke-linecap="round"></path>
+<path d="M0 130 C 60 122, 120 138, 190 130 S 320 122, 380 130 S 510 138, 570 130 S 700 122, 760 130 V194 C 730 206, 700 182, 665 194 S 600 206, 570 194 S 505 182, 475 194 S 410 206, 380 194 S 315 182, 285 194 S 220 206, 190 194 S 125 182, 95 194 S 30 206, 0 194 Z" fill="#F4C9AD"></path>
+<path d="M0 130 C 60 122, 120 138, 190 130 S 320 122, 380 130 S 510 138, 570 130 S 700 122, 760 130" fill="none" stroke="#DE9B7B" stroke-width="9" stroke-linecap="round"></path>
+<path d="M0 194 H760" fill="none" stroke="#111214" stroke-width="2.5" stroke-dasharray="9 7"></path>
+<path d="M190 84 V112" fill="none" stroke="#111214" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 7"></path><path d="M183 108 L190 117 L197 108" fill="none" stroke="#111214" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path><ellipse cx="190" cy="131" rx="36" ry="6.5" fill="#FFFFFF" stroke="#111214" stroke-width="2.5"></ellipse><path d="M380 84 V112" fill="none" stroke="#111214" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 7"></path><path d="M373 108 L380 117 L387 108" fill="none" stroke="#111214" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path><ellipse cx="380" cy="131" rx="36" ry="6.5" fill="#FFFFFF" stroke="#111214" stroke-width="2.5"></ellipse><path d="M570 84 V112" fill="none" stroke="#111214" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 7"></path><path d="M563 108 L570 117 L577 108" fill="none" stroke="#111214" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path><ellipse cx="570" cy="131" rx="36" ry="6.5" fill="#FFFFFF" stroke="#111214" stroke-width="2.5"></ellipse>
+<g fill="#FFFFFF" stroke="#111214" stroke-width="3" stroke-linejoin="round"><rect x="166" y="44" width="48" height="32" rx="6"></rect><rect x="162" y="34" width="56" height="13" rx="4"></rect><path d="M366 76 V50 a14 14 0 0 1 28 0 V76 Z"></path><rect x="373" y="24" width="14" height="14" rx="3"></rect><circle cx="380" cy="15" r="6"></circle><path d="M552 22 H588 L582 66 H558 Z"></path><rect x="556" y="66" width="28" height="10" rx="2.5"></rect></g>
+<path d="M95 330 V230" fill="none" stroke="#111214" stroke-width="15" stroke-linecap="round"></path><path d="M78 236 L95 214 L112 236" fill="none" stroke="#111214" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"></path><path d="M95 330 V230" fill="none" stroke="#FFE600" stroke-width="7" stroke-linecap="round"></path><path d="M78 236 L95 214 L112 236" fill="none" stroke="#FFE600" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"></path><path d="M285 330 V222" fill="none" stroke="#111214" stroke-width="15" stroke-linecap="round"></path><path d="M268 228 L285 206 L302 228" fill="none" stroke="#111214" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"></path><path d="M285 330 V222" fill="none" stroke="#FFE600" stroke-width="7" stroke-linecap="round"></path><path d="M268 228 L285 206 L302 228" fill="none" stroke="#FFE600" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"></path><path d="M475 330 V222" fill="none" stroke="#111214" stroke-width="15" stroke-linecap="round"></path><path d="M458 228 L475 206 L492 228" fill="none" stroke="#111214" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"></path><path d="M475 330 V222" fill="none" stroke="#FFE600" stroke-width="7" stroke-linecap="round"></path><path d="M458 228 L475 206 L492 228" fill="none" stroke="#FFE600" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"></path><path d="M665 330 V230" fill="none" stroke="#111214" stroke-width="15" stroke-linecap="round"></path><path d="M648 236 L665 214 L682 236" fill="none" stroke="#111214" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"></path><path d="M665 330 V230" fill="none" stroke="#FFE600" stroke-width="7" stroke-linecap="round"></path><path d="M648 236 L665 214 L682 236" fill="none" stroke="#FFE600" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<p style="background: #FFE600; color: #111214; border-top: 3px solid #111214; padding: 11px 14px 8px; text-align: center; font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', 'Arial Black', sans-serif; font-size: clamp(21px, 4.4vw, 36px); line-height: 1.06; letter-spacing: 0.01em; text-transform: uppercase">Skin needs support from within</p>
+</figure>
+<p class="big">Why? </p>
+<p>I’m a big car guy as well, and the analogy to me was simple: <strong>you don’t just wash the outside of your car and ignore the engine.</strong></p>
+<h2 style="padding-top: 0">So why do we treat our skin the same way?</h2>
+<div style="display: flex; flex-direction: column; gap: 6px; font-size: 21px; font-weight: 600">
+<p>I took supplements for my hair. </p>
+<p>For my gut. </p>
+<p>For my liver health. </p>
+</div>
+<p>But our most important, most visible organ, the one with the highest exposure to daily UV and environmental stress, well, we could only “treat” it with topicals: skincare, sunscreen, lasers, and treatments. <strong>We spend THOUSANDS a year on stuff that only works on the outside.</strong></p>
+<p>So I started doing more research, asking: could we make something that works from the INSIDE, that supports your skin, without a complicated routine?</p>
+<p>Something so easy that my dad. who sadly has never worn sunscreen in his life, yet spends 10 hours a day outdoors building homes, could take? Something that could help his skin build more resilience from the inside, while also helping the patients that walk through my practice every day?</p>
+
+<div style="display: flex; flex-direction: column; border-radius: 10px; overflow: hidden"><img src="assets/construction.jpg" width="1086" height="814" loading="lazy" alt="A smiling older man in a cap and work gloves on a home construction site, leaning on a tool handle" style="width: 100%; height: auto; display: block"><p style="flex: 1 0 auto; display: flex; align-items: center; justify-content: center; text-align: center; background: #FFE600; color: #111214; border-top: 2px solid #111214; padding: 7px 10px 6px; font-size: 13.5px; font-weight: 800; line-height: 1.25">He doesn't wear sunscreen, but is always in the sun...</p></div>
+
+<p><strong style="font-size: 24px; letter-spacing: -0.01em">And so I left UCLA.</strong> I spent the next 6 months researching ingredients and the science, talking to colleagues, and traveling to labs across the country.</p>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+<img src="assets/lab.jpg" loading="lazy" alt="A formulation lab with white benches and shelves of small sample bottles" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 65%; border-radius: 10px; display: block">
+<img src="assets/shakers.jpg" loading="lazy" alt="A row of shaker bottles with test batches and small tasting cups lined up on a table" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 38%; border-radius: 10px; display: block">
+<img src="assets/tasting.jpg" loading="lazy" alt="Dr. Soleymani pointing at a sample shaker across a conference table during a tasting session" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 10px; display: block">
+</div>
+
+<h2>And what I found was pretty incredible. </h2>
+<div class="card"><img src="../brand-assets/journal-stories/fern.jpg" loading="lazy" alt="Close-up of green fern fronds" style="flex: 0 0 110px; width: 110px; height: 110px; object-fit: cover; border-radius: 10px; display: block"><p style="flex: 1 1 320px"><strong style="font-size: 24px">240 mg</strong> of a South American fern extract (Polypodium leucotomos) was shown in clinical studies to help increase your skin’s tolerance to UV exposure before burning.</p></div>
+<div class="card"><img src="../brand-assets/journal-stories/dark-spots.jpg" loading="lazy" alt="Close-up of a cheek with scattered dark spots and uneven tone" style="flex: 0 0 110px; width: 110px; height: 110px; object-fit: cover; border-radius: 10px; display: block"><p style="flex: 1 1 320px"><strong style="font-size: 24px">50 mg</strong> of L-glutathione, an ingredient popular in East Asia that helps brighten stubborn dark spots, sun spots, and uneven pigmentation from within.</p></div>
+<div class="card"><img src="assets/algae.jpg" loading="lazy" alt="Close-up of wet, deep red algae" style="flex: 0 0 110px; width: 110px; height: 110px; object-fit: cover; border-radius: 10px; display: block"><p style="flex: 1 1 320px"><strong style="font-size: 24px">4 mg</strong> of astaxanthin, the world's most powerful antioxidant: the exact compound that gives wild-caught salmon their resilience, sustainably sourced from pure microalgae, to give your skin a healthy, glowy appearance and fight daily oxidative stress.</p></div>
+<div class="card"><svg width="110" height="110" viewBox="0 0 110 110" role="img" aria-label="Lab beaker" style="flex: 0 0 110px; display: block"><circle cx="55" cy="55" r="55" fill="#2E9B4F"></circle><path d="M40 60 H70 V78 a7 7 0 0 1 -7 7 H47 a7 7 0 0 1 -7 -7 Z" fill="#FFFFFF" opacity="0.35"></path><g fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M33 27 L40 30 V78 a7 7 0 0 0 7 7 H63 a7 7 0 0 0 7 -7 V30 H76"></path><path d="M40 30 H70"></path><path d="M57 44 H66 M57 56 H66 M57 68 H66" stroke-width="4.5"></path></g></svg><p style="flex: 1 1 320px">Plus a clinically dosed combination of <strong>1,000 mg myo-inositol, hyaluronic acid, collagen, and 250 mg vitamin C</strong>—ingredients we are familiar with on the outside that have studies showing how beneficial they are for elasticity and hydration when consumed from the inside.</p></div>
+
+
+
+<p>I could offer my patients 3-4 different supplements, one targeting each:</p>
+<div style="display: flex; flex-direction: column; gap: 12px; font-weight: 600">
+<div class="row"><span class="n">1</span><p>High-dose nicotinamide for sun-resilience and cellular defense</p></div>
+<div class="row"><span class="n">2</span><p>Beauty complex for my cosmetic patients</p></div>
+<div class="row"><span class="n">3</span><p>A brightening antioxidant blend for my patients with stubborn sun spots</p></div>
+</div>
+<p>But then I thought, my patients all have a combination of these needs. My heavily sun damaged patients also want to have healthier looking skin. My 35 year old patient who has melasma, is also scared of what I treat because she comes from a family with a long-time history and loves being in the sun.</p>
+<p style="border-left: 6px solid #C8281C; padding: 4px 0 4px 20px; font-size: 22px; font-weight: 700; line-height: 1.35">So I worked with a lab and said: Can we put all of these in one? To make truly the first comprehensive skin-health supplement? At full clinical doses, so easy to take that even my dad would use it?</p>
+<p>They said it couldn’t be done without excessive costs and tooling, but after a year of development, traveling around the country, sampling, testing, and iterating, <strong>we finally made Sun Powder.</strong></p>
+
+<img src="assets/powder-pour.jpg" width="1400" height="1080" loading="lazy" alt="A bag of Sun Powder stick packs beside a glass of water with a stick being poured in" style="width: 100%; height: auto; border-radius: 12px; display: block">
+
+<p class="big">1 daily stick pack or 3 daily capsules. <span style="color: #C8281C">Sun defense, skin beauty, and long-term cellular skin health in one.</span></p>
+<p>I have been overjoyed twice in my life. One was when I matched into my Stanford surgical training. The other was when we got to our final formulation. Because I finally had something I could offer my patients. <strong>Another evidence-backed tool in the toolkit that was simple enough they’d actually take it every day.</strong></p>
+<p>And so my patients started taking it. First with curiosity, and then they’d come back, month after month, not even for appointments, just to restock on their Sun Powder. </p>
+<p class="q" style="display: flex; gap: 16px; align-items: flex-start"><svg viewBox="0 0 48 36" aria-hidden="true" style="flex: none; width: 46px; height: auto; margin-top: 5px; fill: #C8281C"><path d="M0 36V22C0 9 6 2 18 0v7c-6 2-9 6-9 12h9v17z"></path><path d="M27 36V22c0-13 6-20 18-22v7c-6 2-9 6-9 12h9v17z"></path></svg><span>They’d say, <strong>"Doc, usually I burn so easily in the sun, but since taking this, I barely get red!"</strong></span></p>
+<p class="q" style="display: flex; gap: 16px; align-items: flex-start"><svg viewBox="0 0 48 36" aria-hidden="true" style="flex: none; width: 46px; height: auto; margin-top: 5px; fill: #C8281C"><path d="M0 36V22C0 9 6 2 18 0v7c-6 2-9 6-9 12h9v17z"></path><path d="M27 36V22c0-13 6-20 18-22v7c-6 2-9 6-9 12h9v17z"></path></svg><span>Others would come in and say, <strong>"My skin feels better than it ever has before. It’s smoother, it’s more even, it just feels healthier."</strong></span></p>
+
+<h2>I started sharing the product beyond my practice too. </h2>
+<p>I do free annual skin checks for firefighters and give it to them for free, because our front line of defense is often most at risk. I would bring it to my son's swim meets, and we would be swarmed and sold out in the first hour.</p>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<div style="display: flex; flex-direction: column; border-radius: 10px; overflow: hidden"><img src="assets/skin-check.jpg" loading="lazy" alt="Dr. Soleymani in black scrubs standing arm in arm with three firefighters and a colleague at a skin check day, skin cancer information banners behind them" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block"><p style="flex: 1 0 auto; display: flex; align-items: center; justify-content: center; text-align: center; background: #FFE600; color: #111214; border-top: 2px solid #111214; padding: 7px 10px 6px; font-size: 13.5px; font-weight: 800; line-height: 1.25">Me with Pasadena’s firefighters</p></div>
+<div style="display: flex; flex-direction: column; border-radius: 10px; overflow: hidden"><img src="assets/sampling.jpg" loading="lazy" alt="People gathered at a Sun Powder sample table outdoors, small cups of the drink set out on the tablecloth" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block"><p style="flex: 1 0 auto; display: flex; align-items: center; justify-content: center; text-align: center; background: #FFE600; color: #111214; border-top: 2px solid #111214; padding: 7px 10px 6px; font-size: 13.5px; font-weight: 800; line-height: 1.25">Me at a swim meet at the Rose Bowl</p></div>
+</div>
+<p>And the word started to spread. My patients, many of whom are in Hollywood and LA, started telling friends. I was invited onto major podcasts and TV to talk about inside-out skin nutrition.</p>
+
+<figure style="display: flex; flex-direction: column; gap: 14px; margin: 0">
+<div style="position: relative; aspect-ratio: 5 / 3; margin: 4px 4px 0">
+<img src="assets/podcast.jpg" width="1012" height="446" loading="lazy" alt="Dr. Soleymani being interviewed across a table at a podcast recording, both speakers at microphones" style="display: block; height: auto; box-sizing: border-box; border: 5px solid #FFFFFF; border-radius: 4px; box-shadow: 0 8px 22px rgba(17, 18, 20, 0.30); position: absolute; left: 2.5%; top: 57%; width: 56%; transform: rotate(-2deg)">
+<img src="assets/good-day-la.jpg" width="1400" height="780" loading="lazy" alt="Dr. Soleymani in a white coat appearing by video on the Good Day LA morning show, the two anchors at their desk in a second window" style="display: block; height: auto; box-sizing: border-box; border: 5px solid #FFFFFF; border-radius: 4px; box-shadow: 0 8px 22px rgba(17, 18, 20, 0.30); position: absolute; right: 0; top: 23%; width: 50%; transform: rotate(2.5deg)">
+<img src="assets/tv-interview.jpg" width="1400" height="778" loading="lazy" alt="Dr. Soleymani on a TV studio set with two hosts, boxes of Sun Powder on the table, under the banner Protecting your skin inside and out" style="display: block; height: auto; box-sizing: border-box; border: 5px solid #FFFFFF; border-radius: 4px; box-shadow: 0 8px 22px rgba(17, 18, 20, 0.30); position: absolute; left: 0; top: 0; width: 58%; transform: rotate(-1.5deg)">
+</div>
+<figcaption style="align-self: center; max-width: 100%; box-sizing: border-box; background: #F4F5F7; color: #111214; border: 1px solid #DADDE3; border-radius: 12px; padding: 14px 26px 15px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 5px">
+<span style="font-size: 11px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: #5A6070; line-height: 1.2">Seen on</span>
+<span style="font-size: clamp(22px, 4.9vw, 38px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.05">ABC, FOX, KTLA5,</span>
+<span style="font-size: clamp(13.5px, 1.9vw, 15px); font-weight: 600; line-height: 1.35; color: #3F4552">and top health and wellness podcasts in America.</span>
+</figcaption>
+</figure>
+
+<p>I was even flown to dermatology conferences to share the science behind these new nutritional interventions in dermatology.</p>
+<p>And that's when the demand started pouring in. People calling my office, asking where they could buy it and how they could get it for their families and loved ones. <strong>Dermatologists across the country and even around the globe (Australia especially) calling to see how they could stock Sun Powder in their practices.</strong></p>
+<p>So I found a team. A special group of folks from cosmetics, derm, and operations, who helped me turn Sun Powder into a product available to more people.</p>
+<p>We started building a supply chain so we could get it to the <strong>more than 40 million sun-sensitive and high-risk individuals</strong> around the country.</p>
+<p>And we started selling out. <mark style="background: #FFE3DC; color: inherit; padding: 2px 4px; font-weight: 700">This year alone we sold out 4 times.</mark> And every time we do, we get hundreds of emails: When will you be back in stock?</p>
+<p>The reality is, we refuse to cut corners on sourcing or third-party potency and heavy-metal testing. Too many supplements on the market have zero quality control. I wouldn't recommend them to my patients, and I won't put my name on anything that doesn't pass strict lab verification. Because each batch is produced and tested in smaller runs, inventory moves fast. <strong>So if you are on the fence, now is the time to grab a box while this batch is in stock.</strong></p>
+
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: stretch">
+<img src="assets/practice.jpg" loading="lazy" alt="Dr. Soleymani in his white coat at the front desk of his practice, a tub of Sun Powder and a glass of the drink on the counter in front of him" style="flex: 1.4 1 260px; min-width: 0; width: 0; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 10px; display: block">
+<ul style="flex: 1 1 200px; min-width: 0; margin: 0; padding: 6px 0; list-style: none; box-sizing: border-box; background: #111214; color: #FFFFFF; border-radius: 14px; display: flex; flex-direction: column; justify-content: space-evenly; font-size: clamp(16px, 2.2vw, 19px); font-weight: 800; line-height: 1.2">
+<li style="display: flex; align-items: center; gap: 12px; padding: 12px 18px"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#FFE600" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M12 2.5l8 3v6c0 5-3.500 8.500-8 10-4.500-1.500-8-5-8-10v-6z"></path><path d="M8.500 12l2.500 2.500 4.500-5"></path></svg><span>cGMP Certified</span></li>
+<li style="display: flex; align-items: center; gap: 12px; padding: 12px 18px; border-top: 1px solid #2C2F36"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#FFE600" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M20 4C11 4 5 9 5 17c0 1 .2 2 .5 2.500C14 19.500 20 14 20 4z"></path><path d="M3.500 21.500C6.500 15.500 10.500 11.500 15 9"></path></svg><span>Non-GMO</span></li>
+<li style="display: flex; align-items: center; gap: 12px; padding: 12px 18px; border-top: 1px solid #2C2F36"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#FFE600" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M12 3l8 4.500v9L12 21l-8-4.500v-9z"></path><path d="M12 12l8-4.500M12 12L4 7.500M12 12v9"></path><path d="M4 4l16 16" stroke="#111214" stroke-width="5"></path><path d="M4 4l16 16"></path></svg><span>No Added Sugars</span></li>
+<li style="display: flex; align-items: center; gap: 12px; padding: 12px 18px; border-top: 1px solid #2C2F36"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#FFE600" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M12 21.500V4"></path><path d="M12 9L8.500 6M12 9l3.500-3M12 13L8.500 10M12 13l3.500-3M12 17l-3.500-3M12 17l3.500-3"></path><path d="M4 4l16 16" stroke="#111214" stroke-width="5"></path><path d="M4 4l16 16"></path></svg><span>Gluten Free</span></li>
+<li style="display: flex; align-items: center; gap: 12px; padding: 12px 18px; border-top: 1px solid #2C2F36"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#FFE600" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M9.500 2.500h5v3.500l2 3.500V20a1.500 1.500 0 0 1-1.500 1.500H9A1.500 1.500 0 0 1 7.500 20V9.500l2-3.500z"></path><path d="M7.500 13h9"></path><path d="M4 4l16 16" stroke="#111214" stroke-width="5"></path><path d="M4 4l16 16"></path></svg><span>Dairy Free</span></li>
+<li style="display: flex; align-items: center; gap: 12px; padding: 12px 18px; border-top: 1px solid #2C2F36"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#FFE600" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M6 3v6a5 5 0 0 0 10 0V3"></path><path d="M11 14v2.500a4.500 4.500 0 0 0 9 0V15"></path><circle cx="20" cy="13" r="2"></circle></svg><span>Trusted by 500+ derms</span></li>
+</ul>
+</div>
+
+<h2>Now you might be wondering: How do I know if it's working? How long do I have to take it?</h2>
+<p>And those are great questions. Here is how I designed it. The ingredients in Sun Powder work in the short, medium, and long term:</p>
+<div style="border: 2px solid #111214; border-radius: 14px; overflow: hidden">
+<div class="step"><span class="dot" style="background: #111214"></span><div style="flex: 1 1 0; min-width: 0; display: flex; flex-wrap: wrap; gap: 16px 22px; align-items: flex-start"><p style="flex: 1.5 1 300px; min-width: 0"><strong style="font-size: 22px">Day of:</strong> it gives added protection in the sun. It’s not a replacement to sunscreen, but a back up. The south american fern extract in Sun Powder can increase the amount of uv your skin can take before getting a sunburn. Think of it as a backup layer; or additional support on days its hard to reapply.</p><div style="flex: 1 1 230px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; align-self: center"><div style="display: flex; flex-direction: column; border: 1px solid #DADDE3; border-radius: 8px; overflow: hidden; background: #FFFFFF"><p style="padding: 5px 4px; font-weight: 800; font-size: 11.5px; line-height: 1.2; text-align: center; background: #FFFFFF">Without Sun Powder</p><img src="../brand-assets/journal-stories/redness-before.jpg" loading="lazy" alt="Close-up of skin with a clearly visible red patch" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block"></div><div style="display: flex; flex-direction: column; border: 2px solid #111214; border-radius: 8px; overflow: hidden; background: #FFFFFF"><p style="padding: 5px 4px; font-weight: 800; font-size: 11.5px; line-height: 1.2; text-align: center; background: #FFE600">With Sun Powder</p><img src="../brand-assets/journal-stories/redness-after.jpg" loading="lazy" alt="Close-up of skin with a much fainter red patch" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block"></div></div></div></div>
+<div class="step"><span class="dot" style="background: #111214"></span><div style="flex: 1 1 0; min-width: 0; display: flex; flex-wrap: wrap; gap: 16px 22px; align-items: flex-start"><p style="flex: 1.5 1 300px; min-width: 0">Now over the medium term, <strong style="font-size: 22px">60-90 days</strong> is when people start seeing real changes in their skin: dark spots fading, melasma fading, and skin becoming more resilient and elastic and youthful. That's the result of the beauty complex ingredients at work.</p><div style="flex: 1 1 230px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; align-self: center"><div style="display: flex; flex-direction: column; border: 1px solid #DADDE3; border-radius: 8px; overflow: hidden; background: #FFFFFF"><p style="padding: 5px 4px; font-weight: 800; font-size: 11.5px; line-height: 1.2; text-align: center; background: #FFFFFF">Day 0</p><img src="../brand-assets/journal-stories/spots-before.jpg" loading="lazy" alt="Close-up of skin with patches of brown spots" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block"></div><div style="display: flex; flex-direction: column; border: 2px solid #111214; border-radius: 8px; overflow: hidden; background: #FFFFFF"><p style="padding: 5px 4px; font-weight: 800; font-size: 11.5px; line-height: 1.2; text-align: center; background: #FFE600">Day 90</p><img src="../brand-assets/journal-stories/spots-after.jpg" loading="lazy" alt="Close-up of the same area of skin with the brown spots much fainter" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block"></div></div></div></div>
+<div class="step" style="border-bottom: 0; background: #FFE3DC"><span class="dot" style="background: #C8281C"></span><div style="flex: 1 1 0; min-width: 0; display: flex; flex-wrap: wrap; gap: 16px 22px; align-items: flex-start"><p style="flex: 1.5 1 300px; min-width: 0">And over the <strong style="font-size: 22px">long term</strong>, and this is not something you “SEE” so much as trust the science, is that it helps reduce risk. Sometimes I hear from other folks that they went to their derm for the first time in years and didn’t have anything to cut off. Their derms, funnily enough, ask if they've been taking nicotinamide, and that’s when they mention Sun Powder.</p><div role="img" aria-label="Bar chart from JAMA Dermatology, 2025. Among all patients who took nicotinamide, risk was 14 percent lower. Among those who started after their first skin cancer, risk was 54 percent lower." style="flex: 1 1 230px; min-width: 0; align-self: center; box-sizing: border-box; background: #FFFFFF; border: 1px solid #DADDE3; border-radius: 10px; padding: 14px 14px 12px; display: flex; flex-direction: column; gap: 10px"><p style="align-self: flex-start; display: inline-flex; flex-wrap: wrap; align-items: center; gap: 5px; border: 1.5px solid #111214; border-radius: 999px; padding: 4px 10px; font-size: 11px; line-height: 1.3"><span style="font-weight: 600; color: #5A6070">Published in</span><span style="font-family: Georgia, 'Times New Roman', serif; font-size: 12.5px; font-weight: 700; letter-spacing: 0.02em">JAMA Dermatology</span><span style="font-weight: 600; color: #5A6070">2025</span></p><div style="display: flex; flex-direction: column; gap: 4px"><p style="font-size: 12.5px; font-weight: 600; line-height: 1.3">All patients who took it</p><div style="display: flex; align-items: center; gap: 8px"><div style="width: 12%; height: 18px; background: #257DE0; opacity: 0.4; border-radius: 0 3px 3px 0"></div><p style="font-size: 16px; font-weight: 800; line-height: 1; white-space: nowrap">14% <span style="font-size: 11.5px; font-weight: 600; color: #5A6070">lower</span></p></div></div><div style="display: flex; flex-direction: column; gap: 4px"><p style="font-size: 12.5px; font-weight: 800; line-height: 1.3">Started after their first BCC or SCC</p><div style="display: flex; align-items: center; gap: 8px"><div style="width: 46%; height: 22px; background: #257DE0; border-radius: 0 3px 3px 0"></div><p style="font-size: 30px; font-weight: 800; line-height: 1; letter-spacing: -0.02em; white-space: nowrap">54% <span style="font-size: 11.5px; font-weight: 600; color: #5A6070; letter-spacing: 0">lower</span></p></div></div></div></div></div>
+</div>
+
+<p>So it’s not a miracle cure. I didn't formulate Sun Powder to get rich. Nor did I formulate it to solve every skin problem you have.</p>
+<p>I made it for my patients who wanted a better, additional way to take care of their skin, and this was the most helpful way for me to do that. It’s something I am immensely proud of. And if for any reason you try it, dislike it, and want your money back, <mark style="background: rgb(255, 227, 220); color: inherit; padding: 2px 4px; font-weight: 700">just reach out within 60 days and we’ll refund 100% of your purchase, even if the box or bottle is completely empty.</mark></p>
+<p>Like I mentioned before, sunscreen is great. Topical treatments are great. But for just about <strong>$1.83 a day (when you subscribe at $54.99/month)</strong>, to be able to protect and nourish your skin from the inside out is a no-brainer for a lot of people.</p>
+
+<h2>And you know what? My pops thinks so too. </h2>
+<img src="assets/drinking-powder.jpg" width="1086" height="814" loading="lazy" alt="An older man in a cap and work jacket drinking a glass of pink Sun Powder on a construction site" style="width: 100%; height: auto; border-radius: 10px; display: block">
+
+<a class="btn" href="https://drinksunpowder.com/products/sun-powder-sticks" style="background: #E8590C; min-height: 66px; font-size: 20px">Try Sun Powder Risk-Free Today</a>
+
+<div style="border: 2px solid #111214; border-radius: 14px; padding: 22px"><p><strong>P.S.</strong> Every box of Sun Powder, whether you prefer our daily citrus stick packs or our 3-capsule daily option, packs all 8 clinically dosed ingredients (including 1,000 mg nicotinamide and 240 mg Polypodium leucotomos) into one simple habit. Backed by our 60-day empty-box money-back guarantee, there is zero risk to see how your skin looks and feels after 60 days.</p></div>
+
+<p class="sm" style="border-top: 1px solid #E3E5EA; padding-top: 18px; margin-top: 10px">This is a paid advertisement for Sun Powder. Dr. Teo Soleymani is a co-founder of Sun Powder. Sun Powder is not a sunscreen and does not replace one, regular skin checks, or any treatment recommended by your dermatologist. These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease. Results vary.</p>
+</article>
+
+<aside style="flex: 1 1 260px; max-width: 320px; position: sticky; top: 20px; border: 2px solid #111214; border-radius: 18px; padding: 22px 18px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; align-items: center; text-align: center">
+<p style="font-weight: 800; font-size: 17px">Mentioned in this letter</p>
+<img src="assets/powder-pour.jpg" loading="lazy" alt="A bag of Sun Powder stick packs beside a glass of water with a stick being poured in" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; display: block">
+<p style="font-weight: 800; font-size: 20px; line-height: 1.2">Sun Powder</p>
+<a class="btn" href="https://drinksunpowder.com/products/sun-powder-sticks" style="background: #E8590C; width: 100%">Try Sun Powder Risk-Free Today</a>
+<p class="sm" style="font-weight: 600; color: #111214">60-day empty-box money-back guarantee</p>
+<div style="width: 100%; border-top: 1px solid #E3E5EA; padding-top: 14px; display: flex; flex-direction: column; align-items: center; gap: 10px">
+<div style="display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap"><div role="img" aria-label="Rated 4.7 out of 5 stars" style="position: relative; width: 120px; height: 24px"><svg width="120" height="24" viewBox="0 0 120 24" style="display: block; flex: none"><path d="M12 2.6l2.85 6.1 6.65.85-4.9 4.6 1.3 6.6L12 17.5l-5.9 3.25 1.3-6.6-4.9-4.6 6.65-.85z" transform="translate(0 0)" fill="#DADDE3"></path><path d="M12 2.6l2.85 6.1 6.65.85-4.9 4.6 1.3 6.6L12 17.5l-5.9 3.25 1.3-6.6-4.9-4.6 6.65-.85z" transform="translate(24 0)" fill="#DADDE3"></path><path d="M12 2.6l2.85 6.1 6.65.85-4.9 4.6 1.3 6.6L12 17.5l-5.9 3.25 1.3-6.6-4.9-4.6 6.65-.85z" transform="translate(48 0)" fill="#DADDE3"></path><path d="M12 2.6l2.85 6.1 6.65.85-4.9 4.6 1.3 6.6L12 17.5l-5.9 3.25 1.3-6.6-4.9-4.6 6.65-.85z" transform="translate(72 0)" fill="#DADDE3"></path><path d="M12 2.6l2.85 6.1 6.65.85-4.9 4.6 1.3 6.6L12 17.5l-5.9 3.25 1.3-6.6-4.9-4.6 6.65-.85z" transform="translate(96 0)" fill="#DADDE3"></path></svg><div style="position: absolute; left: 0; top: 0; width: 112.8px; height: 24px; overflow: hidden"><svg width="120" height="24" viewBox="0 0 120 24" style="display: block; flex: none"><path d="M12 2.6l2.85 6.1 6.65.85-4.9 4.6 1.3 6.6L12 17.5l-5.9 3.25 1.3-6.6-4.9-4.6 6.65-.85z" transform="translate(0 0)" fill="#F5B301"></path><path d="M12 2.6l2.85 6.1 6.65.85-4.9 4.6 1.3 6.6L12 17.5l-5.9 3.25 1.3-6.6-4.9-4.6 6.65-.85z" transform="translate(24 0)" fill="#F5B301"></path><path d="M12 2.6l2.85 6.1 6.65.85-4.9 4.6 1.3 6.6L12 17.5l-5.9 3.25 1.3-6.6-4.9-4.6 6.65-.85z" transform="translate(48 0)" fill="#F5B301"></path><path d="M12 2.6l2.85 6.1 6.65.85-4.9 4.6 1.3 6.6L12 17.5l-5.9 3.25 1.3-6.6-4.9-4.6 6.65-.85z" transform="translate(72 0)" fill="#F5B301"></path><path d="M12 2.6l2.85 6.1 6.65.85-4.9 4.6 1.3 6.6L12 17.5l-5.9 3.25 1.3-6.6-4.9-4.6 6.65-.85z" transform="translate(96 0)" fill="#F5B301"></path></svg></div></div><span style="font-weight: 800; font-size: 18px; line-height: 1">4.7/5</span></div>
+<p style="display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 700; font-size: 15px; line-height: 1.3; color: #111214"><svg width="22" height="22" viewBox="0 0 26 26" aria-hidden="true" style="flex: none"><circle cx="13" cy="13" r="13" fill="#2E9B4F"></circle><path d="M7.5 13.5l3.6 3.6L18.8 9.4" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>Over 1M servings sold</p>
+</div>
+</aside>
+
+</div>
+</div>
+
+<div class="sp-bar" id="sp-bar" aria-hidden="true">
+<div class="sp-bar__in">
+<img class="sp-bar__img" src="../brand-assets/journal-stories/pouch.jpg" alt="A bag of Sun Powder">
+<div class="sp-bar__info">
+<div class="sp-bar__rate"><div class="sp-bar__stars" role="img" aria-label="Rated 4.7 out of 5 stars"><svg width="90" height="18" viewBox="0 0 120 24" style="display: block"><path d="M12 2.6l2.85 6.1 6.65.85-4.9 4.6 1.3 6.6L12 17.5l-5.9 3.25 1.3-6.6-4.9-4.6 6.65-.85z" transform="translate(0 0)" fill="#DADDE3"></path><path d="M12 2.6l2.85 6.1 6.65.85-4.9 4.6 1.3 6.6L12 17.5l-5.9 3.25 1.3-6.6-4.9-4.6 6.65-.85z" transform="translate(24 0)" fill="#DADDE3"></path><path d="M12 2.6l2.85 6.1 6.65.85-4.9 4.6 1.3 6.6L12 17.5l-5.9 3.25 1.3-6.6-4.9-4.6 6.65-.85z" transform="translate(48 0)" fill="#DADDE3"></path><path d="M12 2.6l2.85 6.1 6.65.85-4.9 4.6 1.3 6.6L12 17.5l-5.9 3.25 1.3-6.6-4.9-4.6 6.65-.85z" transform="translate(72 0)" fill="#DADDE3"></path><path d="M12 2.6l2.85 6.1 6.65.85-4.9 4.6 1.3 6.6L12 17.5l-5.9 3.25 1.3-6.6-4.9-4.6 6.65-.85z" transform="translate(96 0)" fill="#DADDE3"></path></svg><div><svg width="90" height="18" viewBox="0 0 120 24" style="display: block"><path d="M12 2.6l2.85 6.1 6.65.85-4.9 4.6 1.3 6.6L12 17.5l-5.9 3.25 1.3-6.6-4.9-4.6 6.65-.85z" transform="translate(0 0)" fill="#F5B301"></path><path d="M12 2.6l2.85 6.1 6.65.85-4.9 4.6 1.3 6.6L12 17.5l-5.9 3.25 1.3-6.6-4.9-4.6 6.65-.85z" transform="translate(24 0)" fill="#F5B301"></path><path d="M12 2.6l2.85 6.1 6.65.85-4.9 4.6 1.3 6.6L12 17.5l-5.9 3.25 1.3-6.6-4.9-4.6 6.65-.85z" transform="translate(48 0)" fill="#F5B301"></path><path d="M12 2.6l2.85 6.1 6.65.85-4.9 4.6 1.3 6.6L12 17.5l-5.9 3.25 1.3-6.6-4.9-4.6 6.65-.85z" transform="translate(72 0)" fill="#F5B301"></path><path d="M12 2.6l2.85 6.1 6.65.85-4.9 4.6 1.3 6.6L12 17.5l-5.9 3.25 1.3-6.6-4.9-4.6 6.65-.85z" transform="translate(96 0)" fill="#F5B301"></path></svg></div></div><span>4.7/5</span></div>
+<p class="sp-bar__sold"><svg width="16" height="16" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="13" fill="#2E9B4F"></circle><path d="M7.5 13.5l3.6 3.6L18.8 9.4" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>Over 1M servings sold</p>
+</div>
+<a class="sp-bar__btn" href="https://drinksunpowder.com/products/sun-powder-sticks" tabindex="-1">Check Sun Powder Availability</a>
+</div>
+</div>
+<script>
+(function () {
+  var bar = document.getElementById('sp-bar');
+  if (!bar) return;
+  var link = bar.querySelector('a');
+  var shown = false;
+  function update() {
+    var on = window.scrollY > 160;
+    if (on === shown) return;
+    shown = on;
+    bar.classList.toggle('is-on', on);
+    bar.setAttribute('aria-hidden', on ? 'false' : 'true');
+    if (on) link.removeAttribute('tabindex'); else link.setAttribute('tabindex', '-1');
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+})();
+</script>
+</body>
+</html>
