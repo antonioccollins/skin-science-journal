@@ -8,6 +8,31 @@
     window.dispatchEvent(new CustomEvent('ssj:interaction', { detail: event }));
   };
   window.ssjPreview = { events };
+
+  // Store links: forward ad params (fbclid, UTMs) so Meta attribution survives the
+  // jump to drinksunpowder.com, and send a custom Meta Pixel event on each click.
+  // Custom event (not ViewContent/Lead) so it never mixes with the store's own
+  // standard events on the shared pixel. Links are otherwise untouched.
+  const CTA_SELECTOR = 'a[href*="drinksunpowder.com"]';
+  const storeLinks = [...document.querySelectorAll(CTA_SELECTOR)];
+  const adParams = window.location.search.slice(1);
+  if (adParams) {
+    storeLinks.forEach(link => {
+      const href = link.getAttribute('href');
+      link.setAttribute('href', href + (href.includes('?') ? '&' : '?') + adParams);
+    });
+  }
+  document.addEventListener('click', event => {
+    const link = event.target.closest ? event.target.closest(CTA_SELECTOR) : null;
+    if (!link || typeof window.fbq !== 'function') return;
+    window.fbq('trackCustom', 'AdvertorialCTAClick', {
+      page: window.location.pathname,
+      placement: link.dataset.placement || link.id || link.closest('section')?.id || 'hero',
+      cta_text: (link.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60),
+      cta_position: storeLinks.indexOf(link) + 1,
+      cta_count: storeLinks.length
+    });
+  }, true);
   const sticky = document.getElementById('sticky-offer');
   const offer = document.getElementById('formula');
   const hero = document.querySelector('.hero');

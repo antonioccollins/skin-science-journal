@@ -109,4 +109,23 @@
     });
   });
 
+  /* ── CTA Click Tracking ───────────────────────
+     Sends a custom Meta Pixel event each time a visitor clicks through
+     to drinksunpowder.com. It is a custom event (not ViewContent/Lead)
+     so it never mixes with the store's own standard events on the
+     shared pixel. The link itself is untouched: no delay, no redirect. */
+  var CTA_SELECTOR = 'a[href*="drinksunpowder.com"]';
+  document.addEventListener('click', function (event) {
+    var link = event.target.closest ? event.target.closest(CTA_SELECTOR) : null;
+    if (!link || typeof window.fbq !== 'function') return;
+    var ctas = Array.prototype.slice.call(document.querySelectorAll(CTA_SELECTOR));
+    window.fbq('trackCustom', 'AdvertorialCTAClick', {
+      page: window.location.pathname,
+      placement: link.getAttribute('data-placement') || (link.className || '').split(' ')[0] || 'link',
+      cta_text: (link.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60),
+      cta_position: ctas.indexOf(link) + 1,
+      cta_count: ctas.length
+    });
+  }, true);
+
 })();
