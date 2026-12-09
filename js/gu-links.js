@@ -1,5 +1,6 @@
-/* GiddyUp copy of the homepage advertorial: link handling.
-   Used only by /home-gu/. The main site keeps using /js/main.js. */
+/* GiddyUp pages: link handling.
+   Used only by the -gu copies (/home-gu/ and /dr-sol-letter-gu/).
+   The main pages keep using /js/main.js and /js/journal-store-links.js. */
 (function () {
   'use strict';
 
