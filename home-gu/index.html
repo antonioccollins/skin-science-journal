@@ -12,32 +12,8 @@
   <link rel="stylesheet" href="/home-gu/advertorial.css">
   <!-- GiddyUp copy of the homepage advertorial. Keep out of search. -->
   <meta name="robots" content="noindex, nofollow">
-  <!-- GiddyUp / Everflow click tracking (this page only) -->
-  <script>
-    const script = document.createElement('script')
-    script.src = 'https://www.gu-ecom.com/scripts/sdk/everflow.js'
-    script.async = true
-    script.onload = () => {
-      EF.click({
-        offer_id: EF.urlParameter('oid'),
-        affiliate_id: EF.urlParameter('affid'),
-        creative_id: EF.urlParameter('lpid'),
-        sub1: EF.urlParameter('sub1'), sub2: EF.urlParameter('sub2'),
-        sub3: EF.urlParameter('sub3'), sub4: EF.urlParameter('sub4'),
-        sub5: EF.urlParameter('sub5'), sub6: EF.urlParameter('sub6'),
-        sub7: EF.urlParameter('sub7'), sub8: EF.urlParameter('sub8'),
-        sub9: EF.urlParameter('sub9'), sub10: EF.urlParameter('sub10'),
-        uid: EF.urlParameter('uid'),
-        source_id: 'DL',
-        transaction_id: EF.urlParameter('_ef_transaction_id')
-      }).then((transactionId) => {
-        // Hand the click's ID to gu-links.js so the store links can carry it.
-        window.guTransactionId = transactionId
-        document.dispatchEvent(new CustomEvent('gu:click', { detail: transactionId }))
-      })
-    }
-    document.head.appendChild(script)
-  </script>
+  <!-- GiddyUp / Everflow tracking (this page only): one click per session + the page event -->
+  <script async src="/js/gu-track.js"></script>
   <!-- Meta Pixel Code -->
   <script>
   !function(f,b,e,v,n,t,s)
