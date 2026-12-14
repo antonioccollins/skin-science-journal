@@ -3,6 +3,7 @@
    1. Records the visit as a click with GiddyUp, once per browser session.
       Refreshing or coming back to the page in the same tab does not record another click.
    2. Sends GiddyUp's "advertorial page" event on each page view.
+      A brand-new click can take a moment to register, so a rejected event is retried.
    3. Hands the click's ID to /js/gu-links.js, which adds it to the store links. */
 (function () {
   'use strict';
@@ -13,7 +14,9 @@
     advertiserId: 514,
     // Event ID for the advertorial pages (from GiddyUp, 2026-12-14).
     pageEventId: 22588,
-    sourceId: 'DL'
+    sourceId: 'DL',
+    // If GiddyUp rejects the page event, try again after each of these waits (milliseconds).
+    eventRetryWaits: [1000, 2000, 4000]
   };
 
   // The click made in this browser session is remembered here, with the address it came in on.
@@ -41,11 +44,17 @@
     document.dispatchEvent(new CustomEvent('gu:click', { detail: id }));
   }
 
-  function sendPageEvent(EF, id) {
+  // GiddyUp can take a moment to register a brand-new click. An event that arrives before then
+  // comes back with an error and is not recorded, so retry until it is accepted.
+  function sendPageEvent(EF, id, retryWaits) {
+    var waits = retryWaits || SETTINGS.eventRetryWaits;
     EF.conversion({
       aid: SETTINGS.advertiserId,
       adv_event_id: SETTINGS.pageEventId,
       transaction_id: id
+    }).then(function (result) {
+      if ((result && result.conversion_id) || !waits.length) return;
+      window.setTimeout(function () { sendPageEvent(EF, id, waits.slice(1)); }, waits[0]);
     });
   }
 
